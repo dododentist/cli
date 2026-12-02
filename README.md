@@ -123,16 +123,29 @@ dododentist appointments get <appointmentId>
 dododentist appointments read <appointmentId>
 dododentist appointments add --clinicId <id> --patientId <id> \
   --startTime 2026-09-01T09:00:00.000Z --endTime 2026-09-01T09:30:00.000Z
+dododentist appointments add --clinicId <id> --patientId <id> --status TO_SCHEDULE --duration 60
+dododentist appointments update <appointmentId> --status SCHEDULED \
+  --startTime 2026-09-03T09:00:00.000Z --endTime 2026-09-03T10:00:00.000Z
 dododentist appointments update <appointmentId> --status CANCELED
 dododentist appointments delete <appointmentId> [<appointmentId> …]
 ```
 
 Times are ISO 8601 instants: `--startTime` matches appointments starting at or
 after it, `--endTime` those ending strictly before it. Statuses are
-`REQUESTED`, `SCHEDULED` (the default), `PATIENT_ARRIVED`, `NO_SHOW` and
-`CANCELED`. `list` also takes `--limit`, `--skip`, `--fields` and
+`REQUESTED`, `TO_SCHEDULE`, `SCHEDULED` (the default), `PATIENT_ARRIVED`,
+`NO_SHOW` and `CANCELED`. `list` also takes `--limit`, `--skip`, `--fields` and
 `--sortField` (`_id`, `startTime`, `endTime`, `lastEditTime`). Requires
 `appointments:read` / `appointments:write`.
+
+`TO_SCHEDULE` is a visit the dentist planned and the front desk has not dated
+yet. It has no `startTime` or `endTime` (the API removes them), may carry
+`duration`, its planned length in whole minutes (5–1440, `--duration`), holds no
+slot, sends the patient nothing, and webhooks hear nothing of it until it has a
+date. `add --status TO_SCHEDULE` needs no `--startTime` and refuses one. Book
+it with `update <id> --status SCHEDULED` and both times; leaving `TO_SCHEDULE`
+for any status but `CANCELED` without both is a `400`. A `list` filtered by
+`--startTime` or `--endTime` never returns one, since it has no times: list a
+patient's appointments without them, where the human output reads `no date`.
 
 ### Treatments — read-only
 

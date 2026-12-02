@@ -1,6 +1,7 @@
 /* Copyright 2025 DodoDentist LLC */
 import loginCommand from '@monorepool/agentfirst/loginCommand.js'
 
+import brand from './brand.js'
 import { appUrl, binaryName, envKeyName } from './constants.js'
 import getApiUrl from './getApiUrl.js'
 import packageJson from './package.json' with { type: 'json' }
@@ -41,6 +42,7 @@ async function verify() {
 // browser.
 export default () =>
   loginCommand({
+    ...brand,
     binaryName,
     appUrl,
     getApiUrl,

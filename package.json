@@ -1,10 +1,13 @@
 {
   "name": "dododentist",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "private": false,
   "description": "DodoDentist CLI — manage the patients, appointments, treatments, invoices and payments of your dental clinic from the terminal",
   "license": "Apache-2.0",
-  "repository": "github:dododentist/cli",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dododentist/cli.git"
+  },
   "homepage": "https://www.dododentist.com/",
   "author": "DodoDentist",
   "type": "module",
@@ -14,7 +17,7 @@
   },
   "main": "./dist/index.js",
   "bin": {
-    "dododentist": "./bin/dododentist.js"
+    "dododentist": "bin/dododentist.js"
   },
   "engines": {
     "node": ">=18.0.0"
